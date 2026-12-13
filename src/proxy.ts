@@ -38,7 +38,9 @@ export async function proxy(request: NextRequest) {
 }
 
 export const config = {
+  // api/wrapped is left out on purpose: 2026 Wrapped submissions must not
+  // trigger a session lookup, so they can't be tied to a member account.
   matcher: [
-    "/((?!_next/static|_next/image|favicon.ico|images|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)",
+    "/((?!_next/static|_next/image|favicon.ico|images|api/wrapped|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)",
   ],
 };

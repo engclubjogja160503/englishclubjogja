@@ -601,7 +601,13 @@ export default function AdminPage() {
                 Manage events and track participants
               </p>
             </div>
-            <div className="flex gap-3">
+            <div className="flex flex-wrap gap-3">
+              <Link
+                href="/admin/2026-wrapped"
+                className="flex items-center gap-2 px-4 py-2.5 bg-white hover:bg-[#FFF3EB] text-[#B4570F] border border-[#F6C9A6] font-medium rounded-xl transition-all text-sm"
+              >
+                2026 Wrapped
+              </Link>
               <button
                 onClick={() => setShowAdminPanel(!showAdminPanel)}
                 className={`flex items-center gap-2 px-4 py-2.5 font-medium rounded-xl transition-all text-sm ${
