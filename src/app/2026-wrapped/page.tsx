@@ -7,6 +7,7 @@ import { createClient } from "@supabase/supabase-js";
 import { ArrowDown, ArrowLeft, ImagePlus, Loader2, Lock, RefreshCw, Trash2, UserRound } from "lucide-react";
 import Footer from "@/components/Footer";
 import { DoodleShape, type DoodleKind } from "@/components/ui/doodle-crew-footer";
+import { Balloon, FESTIVE_CSS, Garland } from "@/components/wrapped/Festive";
 import groupHearts from "@/assets/photos/group-hearts.jpg";
 import rooftopSession from "@/assets/photos/rooftop-session.jpg";
 import micCircle from "@/assets/photos/mic-circle.jpg";
@@ -146,9 +147,7 @@ const POLAROIDS: { src: StaticImageData; alt: string; caption: string; r: number
 
 const HERO_DOODLES: { kind: DoodleKind; cls: string; twinkle?: boolean }[] = [
   { kind: "star", cls: "-left-3 top-1/3 w-9 text-[#F47B20]", twinkle: true },
-  { kind: "heart", cls: "right-[44%] -top-4 w-8", twinkle: false },
   { kind: "sparkle", cls: "-right-2 bottom-24 w-9", twinkle: true },
-  { kind: "speech", cls: "left-[8%] bottom-6 w-10", twinkle: false },
 ];
 
 function Hero({ intro, deadline, ctaVisible }: { intro?: string | null; deadline: string | null; ctaVisible: boolean }) {
@@ -160,8 +159,10 @@ function Hero({ intro, deadline, ctaVisible }: { intro?: string | null; deadline
   };
 
   return (
-    <section className="wr-paper overflow-hidden">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 pt-10 sm:pt-14 pb-16 lg:pb-24 grid lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+    <section className="wr-paper overflow-hidden relative">
+      <style>{FESTIVE_CSS}</style>
+      <Garland className="absolute inset-x-0 top-0 h-9 sm:h-12" />
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 pt-16 sm:pt-20 pb-16 lg:pb-24 grid lg:grid-cols-12 gap-12 lg:gap-10 items-center">
         <div className="lg:col-span-6 flex flex-col gap-6">
           <p className="eyebrow text-[#B4570F]">English Club Jogja · 2026 Wrapped</p>
           <h1 className="font-display font-extrabold text-[clamp(2.7rem,7.6vw,5.4rem)] leading-[0.9] text-[#1A1A1A] word-rise">
@@ -219,6 +220,9 @@ function Hero({ intro, deadline, ctaVisible }: { intro?: string | null; deadline
               <figcaption className="font-hand text-[22px] sm:text-2xl leading-none text-[#1A1A1A] text-center">{p.caption}</figcaption>
             </figure>
           ))}
+          {/* New Year balloons tied to the stack */}
+          <Balloon color="#F47B20" className="absolute z-[5] left-[41%] -top-12 w-12 sm:w-14" style={{ "--tilt": "-5deg", "--dur": "6.2s" } as React.CSSProperties} />
+          <Balloon color="#FFD166" className="absolute z-[35] left-[22%] bottom-14 w-10 sm:w-12" style={{ "--tilt": "6deg", "--dur": "5.4s", "--delay": "1s" } as React.CSSProperties} />
           {HERO_DOODLES.map((d) => (
             <span key={d.kind} className={`absolute z-40 ${d.cls}`} aria-hidden="true">
               <svg viewBox="-16 -16 32 32" className={`crew-art w-full h-auto ${d.twinkle ? "wr-twinkle" : "wr-drift"}`}>

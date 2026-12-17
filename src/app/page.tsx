@@ -7,6 +7,8 @@ import Reveal from "@/components/Reveal";
 import PastSaturdays from "@/components/PastSaturdays";
 import ThisSaturday from "@/components/home/ThisSaturday";
 import HeroSeatButton from "@/components/home/HeroSeatButton";
+import WrappedTeaser from "@/components/home/WrappedTeaser";
+import { hand } from "@/app/2026-wrapped/hand-font";
 import { WHATSAPP_GROUP_URL } from "@/lib/constants";
 import groupHearts from "@/assets/photos/group-hearts.jpg";
 import groupPeace from "@/assets/photos/group-peace.jpg";
@@ -169,6 +171,11 @@ export default function HomePage() {
               </span>
             ))}
           </div>
+        </div>
+
+        {/* ── 2026 Wrapped (seasonal; shows only while the campaign is open) ── */}
+        <div className={hand.variable}>
+          <WrappedTeaser />
         </div>
 
         {/* ── This Saturday: the issue cover ── */}

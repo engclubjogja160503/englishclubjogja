@@ -66,6 +66,34 @@ export async function fetchCampaign(supabase: Supabase): Promise<WrappedCampaign
 }
 
 /**
+ * Reads the public open/closed state with a plain anonymous REST call
+ * (no auth client, no session), for teasers outside the campaign page.
+ */
+export async function fetchCampaignStatus(): Promise<Pick<WrappedCampaign, "is_open" | "deadline"> | null> {
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+  if (!url || !key) return null;
+  try {
+    const res = await fetch(`${url}/rest/v1/ecj_wrapped_campaigns?id=eq.${WRAPPED_CAMPAIGN_ID}&select=is_open,deadline`, {
+      headers: { apikey: key, Authorization: `Bearer ${key}` },
+      credentials: "omit",
+      cache: "no-store",
+    });
+    if (!res.ok) return null;
+    const rows = (await res.json()) as Pick<WrappedCampaign, "is_open" | "deadline">[];
+    return rows[0] ?? null;
+  } catch {
+    return null;
+  }
+}
+
+/** Whole days left until 1 January of `year` in Jakarta time (0 once it has arrived). */
+export function daysUntilNewYear(year: number, now = new Date()) {
+  const target = new Date(`${year}-01-01T00:00:00+07:00`).getTime();
+  return Math.max(0, Math.ceil((target - now.getTime()) / 86_400_000));
+}
+
+/**
  * Shrinks a photo to at most 1800 px on its long side as a JPEG.
  * Redrawing it also drops the EXIF block (camera, GPS location) from phone photos.
  */
